@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -29,8 +30,10 @@ public class Agence {
 
     @Column(nullable = false, length = 30)
     private String telephone;
+    @JsonManagedReference("agence-vehicules")
     @OneToMany (mappedBy = "agence")
     List<Vehicule> vehicules;
+    @JsonManagedReference("agence-employes")
     @OneToMany (mappedBy = "agence")
     List<Employe> employes;
 }

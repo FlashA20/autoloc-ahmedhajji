@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,6 +19,7 @@ public class Equipement {
 
     @Column(nullable = false, unique = true, length = 80)
     private String libelle;
+    @JsonIgnore
     @ManyToMany (mappedBy = "equipements")
     private java.util.List<Vehicule> vehicules;
 }

@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,6 +26,7 @@ public class Employe {
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false, length = 20)
     private RoleEmploye roleEmploye;
+    @JsonBackReference("agence-employes")
     @ManyToOne
     private Agence agence;
 }

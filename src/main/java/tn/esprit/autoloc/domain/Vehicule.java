@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -40,12 +42,14 @@ public class Vehicule {
     @Column(nullable = false, length = 20)
     private StatutVehicule statut;
 
+    @JsonBackReference("agence-vehicules")
     @ManyToOne
     Agence agence;
 
     @ManyToMany
     private java.util.List<Equipement> equipements;
 
+    @JsonIgnore
     @OneToMany (mappedBy = "vehicule")
     private java.util.List<Reservation> reservations;
 }
